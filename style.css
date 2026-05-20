@@ -1,0 +1,810 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-dark: #0f0907;
+    --bg-espresso: #1a0f0a;
+    --card-bg: rgba(30, 20, 16, 0.45);
+    --card-border: rgba(193, 154, 107, 0.18);
+    --card-border-hover: rgba(229, 193, 157, 0.4);
+    
+    /* Brand Accents */
+    --accent-gold: #c19a6b;
+    --accent-champagne: #e5c19d;
+    --accent-copper: #a66f4e;
+    
+    /* Brand Hover Glows */
+    --fb-glow: rgba(24, 119, 242, 0.4);
+    --zalo-glow: rgba(0, 132, 255, 0.4);
+    --linkedin-glow: rgba(0, 119, 181, 0.4);
+    
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #ebdcd3;
+    --text-muted: #af9e93;
+    
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Ambient Background Glows */
+.ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow-1 {
+    background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+    top: -10%;
+    left: -10%;
+    animation: pulse-glow 10s infinite alternate;
+}
+
+.glow-2 {
+    background: radial-gradient(circle, var(--accent-copper) 0%, transparent 70%);
+    bottom: -10%;
+    right: -10%;
+    animation: pulse-glow 12s infinite alternate-reverse;
+}
+
+@keyframes pulse-glow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.12; }
+    100% { transform: scale(1.2) translate(30px, 50px); opacity: 0.22; }
+}
+
+/* ==========================================================================
+   CONTAINER & GLASSMORPHIC CARD
+   ========================================================================== */
+.profile-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: center;
+}
+
+.profile-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    border-radius: 32px;
+    padding: 40px 32px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.03),
+        transparent
+    );
+    transform: rotate(30deg);
+    transition: var(--transition-smooth);
+    pointer-events: none;
+}
+
+.profile-card:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(193, 154, 107, 0.08),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+.profile-card:hover::before {
+    left: 100%;
+    transition: 1.5s ease-in-out;
+}
+
+/* ==========================================================================
+   AVATAR SECTION
+   ========================================================================== */
+.avatar-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 28px;
+    z-index: 2;
+}
+
+.avatar-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid transparent;
+    z-index: 3;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+    transform: scale(1.02);
+}
+
+.avatar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 9, 7, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.external-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--accent-champagne);
+    transform: scale(0.8) translateY(10px);
+    transition: var(--transition-smooth);
+}
+
+.avatar-link:hover .avatar-img {
+    transform: scale(1.1);
+}
+
+.avatar-link:hover .avatar-overlay {
+    opacity: 1;
+}
+
+.avatar-link:hover .external-icon {
+    transform: scale(1) translateY(0);
+}
+
+/* Decorative outer glowing ring */
+.avatar-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 2px dashed var(--accent-gold);
+    opacity: 0.4;
+    animation: rotate-ring 25s linear infinite;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.avatar-container:hover .avatar-ring {
+    border-style: solid;
+    border-color: var(--accent-champagne);
+    opacity: 0.8;
+    transform: scale(1.04);
+    box-shadow: 0 0 20px rgba(229, 193, 157, 0.2);
+}
+
+@keyframes rotate-ring {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   PROFILE INFO
+   ========================================================================== */
+.profile-info {
+    margin-bottom: 32px;
+}
+
+.profile-name {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #ffffff 50%, var(--accent-champagne) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.profile-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.profile-title .highlight {
+    color: var(--accent-champagne);
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+}
+
+.profile-title .highlight::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: var(--accent-gold);
+    opacity: 0.6;
+}
+
+.profile-bio {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* ==========================================================================
+   SOCIAL BUTTONS
+   ========================================================================== */
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(193, 154, 107, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.social-btn .btn-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.social-btn .btn-text {
+    z-index: 2;
+    letter-spacing: 0.3px;
+    transition: var(--transition-smooth);
+}
+
+/* Customized Zalo Icon Text styling since Zalo has no official vector representation easily bundled without an image */
+.btn-icon-wrapper {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1.5px solid var(--text-secondary);
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+
+.zalo-icon-text {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    line-height: 1;
+    transform: translateY(-0.5px);
+    transition: var(--transition-smooth);
+}
+
+/* Hover effects */
+.social-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: var(--transition-smooth);
+    z-index: 1;
+}
+
+/* Facebook Styling */
+.social-btn.facebook:hover {
+    color: #ffffff;
+    border-color: #1877f2;
+    box-shadow: 0 6px 20px var(--fb-glow);
+    transform: translateY(-2px);
+}
+.social-btn.facebook::after {
+    background: linear-gradient(135deg, #1877f2, #0d5dd6);
+}
+
+/* Zalo Styling */
+.social-btn.zalo:hover {
+    color: #ffffff;
+    border-color: #0068ff;
+    box-shadow: 0 6px 20px var(--zalo-glow);
+    transform: translateY(-2px);
+}
+.social-btn.zalo:hover .btn-icon-wrapper {
+    border-color: #ffffff;
+}
+.social-btn.zalo:hover .zalo-icon-text {
+    color: #ffffff;
+}
+.social-btn.zalo::after {
+    background: linear-gradient(135deg, #0068ff, #0050d2);
+}
+
+/* LinkedIn Styling */
+.social-btn.linkedin:hover {
+    color: #ffffff;
+    border-color: #0077b5;
+    box-shadow: 0 6px 20px var(--linkedin-glow);
+    transform: translateY(-2px);
+}
+.social-btn.linkedin::after {
+    background: linear-gradient(135deg, #0077b5, #005a8b);
+}
+
+.social-btn:hover::after {
+    opacity: 1;
+}
+
+.social-btn:hover .btn-icon {
+    transform: scale(1.15);
+    color: #ffffff;
+    z-index: 2;
+}
+
+.social-btn:hover .btn-icon-wrapper {
+    z-index: 2;
+}
+
+/* Active State for Button Clicks */
+.social-btn:active {
+    transform: translateY(0);
+    filter: brightness(0.9);
+}
+
+/* ==========================================================================
+   DECORATIVE SEPARATOR
+   ========================================================================== */
+.separator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 28px;
+    position: relative;
+    width: 100%;
+}
+
+.separator::before,
+.separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--direction, right), rgba(193, 154, 107, 0.15), transparent);
+}
+
+.separator::before {
+    --direction: left;
+}
+
+.separator-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    margin: 0 10px;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   SEND GIFT SECTION
+   ========================================================================== */
+.gift-container {
+    display: flex;
+    justify-content: center;
+}
+
+.gift-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 36px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-copper));
+    color: #0f0907;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(193, 154, 107, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.gift-btn-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: none;
+}
+
+.gift-btn:hover .gift-btn-glow {
+    transform: translateX(100%);
+    transition: 0.8s ease-in-out;
+}
+
+.gift-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(193, 154, 107, 0.45);
+    background: linear-gradient(135deg, var(--accent-champagne), var(--accent-gold));
+}
+
+.gift-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-btn:hover .gift-icon {
+    transform: rotate(-10deg) scale(1.15);
+}
+
+.gift-text {
+    letter-spacing: 0.5px;
+}
+
+.gift-btn:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 4px 10px rgba(193, 154, 107, 0.3);
+}
+
+/* ==========================================================================
+   FIREWORKS CANVAS
+   ========================================================================== */
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ==========================================================================
+   MESSAGE CARD & FORM STYLING
+   ========================================================================== */
+.message-card {
+    text-align: left;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #ffffff 60%, var(--accent-champagne) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent-champagne);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(15, 9, 7, 0.4);
+    border: 1px solid rgba(193, 154, 107, 0.15);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+}
+
+.form-input::placeholder {
+    color: rgba(175, 158, 147, 0.4);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-champagne);
+    box-shadow: 0 0 10px rgba(229, 193, 157, 0.15);
+    background: rgba(15, 9, 7, 0.6);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--accent-gold);
+    background: transparent;
+    color: var(--accent-champagne);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.submit-btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(193, 154, 107, 0.15),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.submit-btn:hover .submit-btn-glow {
+    left: 100%;
+}
+
+.submit-btn:hover {
+    background: var(--accent-gold);
+    color: #0f0907;
+    box-shadow: 0 4px 15px rgba(193, 154, 107, 0.25);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.form-status {
+    font-size: 0.85rem;
+    margin-top: 10px;
+    font-weight: 500;
+    min-height: 20px;
+    transition: var(--transition-fast);
+}
+
+.form-status.success {
+    color: #76c7c0;
+}
+
+.form-status.error {
+    color: #ff6b6b;
+}
+
+/* ==========================================================================
+   MESSAGE BOARD HISTORY
+   ========================================================================== */
+.message-history-container {
+    margin-top: 8px;
+}
+
+.history-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    letter-spacing: 0.2px;
+}
+
+.message-history-list {
+    max-height: 240px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+}
+
+/* Custom scrollbar for message listing */
+.message-history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.message-history-list::-webkit-scrollbar-track {
+    background: rgba(15, 9, 7, 0.2);
+    border-radius: 4px;
+}
+
+.message-history-list::-webkit-scrollbar-thumb {
+    background: rgba(193, 154, 107, 0.2);
+    border-radius: 4px;
+}
+
+.message-history-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(193, 154, 107, 0.4);
+}
+
+.no-messages {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-style: italic;
+    padding: 20px 0;
+}
+
+.message-item {
+    background: rgba(15, 9, 7, 0.25);
+    border: 1px solid rgba(193, 154, 107, 0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    animation: fade-in-item 0.4s ease-out;
+}
+
+@keyframes fade-in-item {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.message-sender {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--accent-champagne);
+}
+
+.message-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.message-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 480px) {
+    .profile-container {
+        padding: 16px;
+    }
+    
+    .profile-card {
+        padding: 32px 20px;
+        border-radius: 24px;
+    }
+
+    .profile-name {
+        font-size: 1.75rem;
+    }
+
+    .avatar-container {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 24px;
+    }
+
+    .gift-btn {
+        width: 100%;
+        padding: 15px 24px;
+    }
+}

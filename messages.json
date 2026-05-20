@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1779241686553",
+    "name": "System Tester",
+    "message": "Hello Vu Huu Truong! This is an automated integration test message.",
+    "timestamp": "2026-05-20T01:48:06.553Z"
+  },
+  {
+    "id": "1779241822864",
+    "name": "Tester with Telegram",
+    "message": "Hello Vu Huu Truong! Verifying that this message is sent to Telegram.",
+    "timestamp": "2026-05-20T01:50:22.864Z"
+  },
+  {
+    "id": "tg-2",
+    "name": "[Telegram] Travis",
+    "message": "hello",
+    "timestamp": "2026-05-19T16:08:25.000Z"
+  },
+  {
+    "id": "1779242150024",
+    "name": "System Tester",
+    "message": "Testing connection with the new Chat ID: 7854826963!",
+    "timestamp": "2026-05-20T01:55:50.024Z"
+  }
+]
